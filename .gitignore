@@ -1,0 +1,9 @@
+node_modules
+.next
+out
+.env*.local
+next-env.d.ts
+*.tsbuildinfo
+
+# local Claude settings
+.claude/settings.local.json

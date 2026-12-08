@@ -1,0 +1,7 @@
+/*
+ * Tailwind v4 for the components in /components/ui only (shadcn-style blocks).
+ * Theme variables + utilities, no Preflight reset, so the hand-written site CSS in globals.css is untouched.
+ */
+@import "tailwindcss/theme.css" layer(theme);
+@tailwind utilities source(none);
+@source "../components/ui";
