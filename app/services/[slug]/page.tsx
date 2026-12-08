@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { services, publishedProjects } from "@/lib/content";
+import { services, publishedProjects, managedPages } from "@/lib/content";
+import { MediaView } from "@/components/MediaView";
 import { PageHead } from "@/components/PageHead";
 import { MediaReveal } from "@/components/anim/MediaReveal";
 import { ProjectArt } from "@/components/ProjectArt";
@@ -53,6 +54,22 @@ export default async function ServicePage({ params }: Params) {
           ))}
         </Stagger>
       </section>
+      {(s.slug === "digital-marketing" || s.slug === "branding-creative") && (
+        <section className="wrap section" style={{ paddingTop: 0 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "end", gap: "1.5rem", flexWrap: "wrap", marginBottom: "2rem" }}>
+            <Reveal as="h2" className="t-h2">Facebook pages we manage</Reveal>
+            <TLink href="/social" label="Social media" className="pill-line">See all pages ↗</TLink>
+          </div>
+          <ul className="social-home-grid">
+            {managedPages.filter((m) => m.posts.length).map(({ project: p, posts }) => (
+              <li key={p.slug}>
+                <div className="cs-social-item"><MediaView media={posts[0]} sizes="(max-width: 900px) 60vw, 22vw" /></div>
+                <TLink href={`/social#${p.slug}`} label="Social media" className="social-home-name">{p.title}</TLink>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {work.length > 0 && (
         <section className="wrap section" style={{ paddingTop: 0 }}>
           <Reveal as="h2" className="t-h2" style={{ marginBottom: "2.5rem" }}>Related work</Reveal>

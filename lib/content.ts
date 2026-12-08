@@ -369,6 +369,15 @@ for (const p of projects) {
   }
 }
 
+/**
+ * Facebook pages Gloma manages, in the order shown on /social, each with the reels and posts
+ * embedded from that page. Premasiri Gamage's reels can't be embedded, so his page shows his photo.
+ */
+export const managedPages = ["russels-catering", "russel-francis-perera", "russels-dimbula", "ceylon-trust", "premasiri-gamage"]
+  .map((slug) => projects.find((p) => p.slug === slug && p.published))
+  .filter((p): p is Project => !!p)
+  .map((p) => ({ project: p, posts: facebookWork[p.slug] ?? [] }));
+
 /** The media to show for a project: its gallery if supplied, otherwise its case-study media. */
 export function projectGallery(p: Project): Media[] {
   if (p.gallery && p.gallery.length) return p.gallery;

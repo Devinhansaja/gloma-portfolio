@@ -90,6 +90,7 @@ export function Header() {
     { label: "Work", href: "/work" },
     { label: "Services", href: "/services" },
     ...services.map((s) => ({ label: s.title, href: `/services/${s.slug}`, sub: true })),
+    { label: "Social media", href: "/social" },
     { label: "Products", href: "/products" },
     { label: "About", href: "/about" },
     { label: "Insights", href: "/insights" },

@@ -7,10 +7,10 @@ import { prefersReducedMotion } from "@/lib/gsap";
 /**
  * Facebook reel or post, embedded with Facebook's own player.
  *
- * Reels load on their own once they are mostly on screen, then play muted and
- * pause again when scrolled away (visitors can unmute in the player). Nothing
- * loads from Facebook before that. With reduced motion turned on, reels wait
- * for a press on the play button instead. Posts always wait for a press.
+ * Reels and posts load on their own once they are mostly on screen; reels then
+ * play muted and pause again when scrolled away (visitors can unmute in the
+ * player). Nothing loads from Facebook before that. With reduced motion turned
+ * on, reels wait for a press on the play button instead.
  */
 export function FacebookEmbed({ url, kind, views, caption }: { url: string; kind: "reel" | "post"; views?: string; caption?: string }) {
   const root = useRef<HTMLDivElement>(null);
@@ -21,13 +21,13 @@ export function FacebookEmbed({ url, kind, views, caption }: { url: string; kind
   const [failed, setFailed] = useState(false);
   const id = `fbv-${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
 
-  // reels: start loading when at least half the card is on screen; play/pause with visibility
+  // start loading when at least half the card is on screen; reels play/pause with visibility
   useEffect(() => {
     const el = root.current;
-    if (!el || kind !== "reel") return;
+    if (!el) return;
     const io = new IntersectionObserver(([e]) => {
       visible.current = e.isIntersecting;
-      if (e.isIntersecting && !prefersReducedMotion()) setOn(true);
+      if (e.isIntersecting && (kind === "post" || !prefersReducedMotion())) setOn(true);
       const p = player.current;
       if (p) { try { if (e.isIntersecting) p.play(); else p.pause(); } catch { /* player not ready */ } }
     }, { threshold: 0.5 });

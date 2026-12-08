@@ -259,12 +259,19 @@ html.no-js .loader { display: none; }
 .progress { position: fixed; left: 0; top: 0; height: 2px; width: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); z-index: 95; pointer-events: none; }
 
 /* cursor */
+/* a small gold label that sits beside the pointer, so it never hides what is under it */
 .cursor {
   position: fixed; left: 0; top: 0; z-index: 120; pointer-events: none;
-  width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%;
-  display: grid; place-items: center; background: var(--ink); color: var(--paper);
-  font-family: var(--font-mono); font-size: .62rem; letter-spacing: .08em; text-transform: uppercase;
-  transform: scale(0); opacity: 0;
+  margin: 18px 0 0 18px; height: 2.1rem; padding: 0 .55rem 0 .95rem; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: .45rem; white-space: nowrap;
+  background: var(--accent); color: #14202B;
+  font-family: var(--font-sans); font-size: .72rem; font-weight: 600; letter-spacing: .02em;
+  box-shadow: 0 10px 28px -10px rgba(185,138,66,.7), inset 0 1px 0 rgba(255,255,255,.35);
+  transform-origin: 0 0; transform: scale(0); opacity: 0;
+}
+.cursor::after {
+  content: ""; width: 1.3rem; height: 1.3rem; border-radius: 50%; flex: none;
+  background: #14202B url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23F2D7A2' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M5 11 11 5M6 5h5v5'/%3E%3C/svg%3E") center / .8rem no-repeat;
 }
 @media (hover: none) { .cursor { display: none; } }
 
@@ -1371,3 +1378,33 @@ img.ads-thumb:hover { transform: scale(1.08); box-shadow: 0 6px 18px rgba(20,32,
 .sh-track b { margin-inline: 2.5rem; color: var(--accent); font-weight: 400; }
 @keyframes sh-marquee { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .sh-track { animation: none; } }
+
+/* ---------- /social: Facebook pages we manage ---------- */
+.social-pages { display: grid; gap: clamp(3.5rem, 7vw, 6rem); padding-bottom: clamp(3rem, 6vw, 5rem); }
+.social-page { display: grid; gap: 1.4rem; padding-top: clamp(2rem, 4vw, 3rem); border-top: 1px solid var(--line); }
+.social-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .4rem 1.1rem; }
+.social-logo { width: 56px; height: 56px; object-fit: contain; border-radius: 14px; background: #fff; padding: 6px; }
+.social-logo.is-round { border-radius: 50%; padding: 0; object-fit: cover; }
+.social-id h2 { margin: 0; }
+.social-id .mono { margin-top: .35rem; }
+.social-sum { grid-column: 2 / 3; max-width: 40rem; }
+.social-case { grid-column: 3; grid-row: 1; }
+.social-note { font-size: .85rem; }
+.social-page .cs-social { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+html[data-mode="dark"] .social-case { box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); color: var(--text); }
+html[data-mode="dark"] .social-case:hover { background: rgba(255,255,255,.08); }
+@media (max-width: 900px) {
+  .social-head { grid-template-columns: auto minmax(0, 1fr); }
+  .social-sum { grid-column: 1 / -1; }
+  .social-case { grid-column: 1 / -1; grid-row: auto; justify-self: start; }
+  .social-page .cs-social { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 62%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .5rem; }
+  .social-page .cs-social-item { scroll-snap-align: start; }
+}
+.social-initial { display: grid; place-items: center; background: var(--accent); color: #14202B; font-family: var(--font-serif); font-style: italic; font-size: 1.8rem; }
+.cs-social-item > img { width: 100%; height: 100%; object-fit: cover; }
+.social-home-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .9rem; }
+.social-home-name { display: block; margin-top: .7rem; font-family: var(--font-serif); font-style: italic; font-size: 1.2rem; color: var(--head); }
+@media (max-width: 900px) {
+  .social-home-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 62%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .5rem; }
+  .social-home-grid > li { scroll-snap-align: start; }
+}
