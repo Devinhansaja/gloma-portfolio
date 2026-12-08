@@ -6,6 +6,7 @@ import { TLink } from "../PageTransition";
 /** Home: the top reel from each Facebook page Gloma manages; they play muted as they come on screen. */
 export function SocialPages() {
   const top = managedPages.filter((m) => m.posts.length).map((m) => ({ project: m.project, media: m.posts[0] }));
+  if (!top.length) return null;
   return (
     <section className="sites social-home" aria-labelledby="social-title">
       <div className="wrap">

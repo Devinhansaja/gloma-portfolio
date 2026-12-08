@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { PageHead } from "@/components/PageHead";
 import { MediaView } from "@/components/MediaView";
 import { Reveal } from "@/components/anim/Reveal";
 import { TLink } from "@/components/PageTransition";
 import { Button } from "@/components/ui/Button";
-import { clientLogos, managedPages } from "@/lib/content";
+import { clientLogos, hasSocial, managedPages } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Facebook pages we manage",
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
 };
 
 export default function SocialPage() {
+  if (!hasSocial) notFound();
   return (
     <>
       <PageHead
