@@ -291,13 +291,16 @@ export const clientLogos: Record<string, { src: string; round?: boolean }> = {
  * Swap these for downloaded files ({ type: "video", ... }) once the originals are supplied.
  */
 const facebookWork: Record<string, Media[]> = {
-  "russels-catering": [reel("557835020205470", "643K"), reel("1646024876637999", "327K"), reel("933325445917459", "204K"), reel("1285544063672712", "58K"), reel("1318500832703082", "45K")],
+  "russels-catering": [reel("557835020205470", "643K"), reel("1646024876637999", "327K"), reel("933325445917459", "204K")],
   "russels-dimbula": [reel("1289459620024024", "55K"), reel("2889528861415197", "34K"), reel("1364782492238884", "31K"), reel("1696311861611605", "24K"), reel("1112926081688302", "15K")],
   "russel-francis-perera": [reel("2424195121415701", "151K"), reel("1648969332874740", "88K"), reel("1455956056335174", "75K"), reel("1465986561405060", "55K"), reel("1557526812609953", "54K")],
   // Premasiri Gamage: his top reels (84K, 28K, 115, 100, 92 views) have embedding turned off on Facebook,
   // so they show "Video unavailable". Once embedding is allowed, uncomment:
   // "premasiri-gamage": [reel("3190944944435247", "84K"), reel("1546449896969564", "28K"), reel("1159591203217466", "115"), reel("942972694766427", "100"), reel("1032813399430087", "92")],
-  "ceylon-trust": [reel("2047109979327028"), fbPhoto("1069623255643231", "Visa funds"), fbPhoto("1020539813884909", "Make your global dreams a reality"), reel("1915963176462533"), reel("1417923045941555")],
+  // Not made by Gloma, so left out: Russel's Catering reels 1285544063672712 (chef & party box) and
+  // 1318500832703082 ("Types of customers"); Ceylon Trust posts 1069623255643231 and 1020539813884909,
+  // reels 1915963176462533 ("Show Money") and 1417923045941555 ("Migration Dream?").
+  "ceylon-trust": [reel("2047109979327028")],
 };
 /** Screenshots of live platforms Gloma built (taken from the public sites, Dec 2026). */
 const shot = (src: string, alt: string, height = 679, width = 1520): Media => ({ type: "image", src, alt, width, height });
@@ -336,11 +339,9 @@ const reelShots: Record<string, Media[]> = {
     reel9("/media/work/russels-dimbula-4.jpg", "Russel's Dimbula reel: a handover moment", 516, 919, "Reel · 24K views"),
   ],
   "russels-catering": [
-    reel9("/media/work/russels-catering-4.jpg", "Russel's catering ad: a party box with the chefs", 516, 919, "Reel · 58K views"),
     reel9("/media/work/russels-catering-2.jpg", "Russel's reel: hospitality career training", 516, 919, "Reel · 327K views"),
     reel9("/media/work/russels-catering-3.jpg", "Russel's reel: hospitality training in the classroom", 516, 919, "Reel · 204K views"),
     reel9("/media/work/russels-catering-1.jpg", "Russel's reel: interview", 689, 689, "Reel · 643K views"),
-    reel9("/media/work/russels-catering-5.jpg", "Russel's reel: comedy sketch about ordering kiribath", 516, 919, "Reel · 45K views"),
   ],
   "russel-francis-perera": [
     reel9("/media/work/russel-francis-perera-2.jpg", "Russel Francis Perera reel: tea tasting", 516, 919, "Reel · 88K views"),
@@ -348,10 +349,6 @@ const reelShots: Record<string, Media[]> = {
     reel9("/media/work/russel-francis-perera-5.jpg", "Russel Francis Perera reel: how to spot a struggling business", 516, 919, "Reel · 54K views"),
     reel9("/media/work/russel-francis-perera-4.jpg", "Russel Francis Perera reel: tea from the Dimbula region", 516, 919, "Reel · 55K views"),
     reel9("/media/work/russel-francis-perera-1.jpg", "Russel Francis Perera reel: at the tea tasting room", 413, 551, "Reel · 151K views"),
-  ],
-  "ceylon-trust": [
-    reel9("/media/work/ceylon-trust-2.jpg", "Ceylon Trust: Show Money financial sponsorship for visas", 518, 643, "Reel"),
-    reel9("/media/work/ceylon-trust-1.jpg", "Ceylon Trust reel: passport animation", 516, 919, "Reel"),
   ],
   "premasiri-gamage": [reel9("/media/work/premasiri-gamage-1.jpg", "Premasiri Gamage", 800, 1000)],
 };
