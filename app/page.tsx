@@ -6,7 +6,6 @@ import { ServicesDark } from "@/components/home/ServicesDark";
 import { ProductsSection } from "@/components/home/Products";
 import { Clients } from "@/components/home/Clients";
 import { AdResults } from "@/components/home/AdResults";
-import { JournalPreview } from "@/components/home/JournalPreview";
 
 export default function Home() {
   return (
@@ -19,7 +18,6 @@ export default function Home() {
       <Websites />
       <ServicesDark />
       <ProductsSection />
-      <JournalPreview />
     </>
   );
 }
