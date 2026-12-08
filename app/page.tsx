@@ -1,7 +1,6 @@
 import CoreHero from "@/components/ui/core-hero";
 import { WhyGloma } from "@/components/home/WhyGloma";
 import { AboutSplit } from "@/components/home/AboutSplit";
-import { SelectedWork } from "@/components/home/SelectedWork";
 import { Websites } from "@/components/home/Websites";
 import { ServicesDark } from "@/components/home/ServicesDark";
 import { ProductsSection } from "@/components/home/Products";
@@ -17,7 +16,6 @@ export default function Home() {
       <AboutSplit />
       <Clients />
       <AdResults />
-      <SelectedWork />
       <Websites />
       <ServicesDark />
       <ProductsSection />
