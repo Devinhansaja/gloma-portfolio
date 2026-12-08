@@ -324,37 +324,12 @@ const webWork: Record<string, Media[]> = {
   ],
 };
 /**
- * Thumbnails of each client's top reels (the poster frames Facebook shows for them,
- * Dec 2026). Premasiri Gamage's
- * reels can't be embedded, so his card uses his profile photo. First image = cover.
+ * Stills for social media clients, first image = cover. Only work Gloma made belongs here:
+ * the reel thumbnails used before were each page's most-viewed reels, not all Gloma's, so
+ * they were removed. Premasiri Gamage's card uses his profile photo.
  */
 const reel9 = (src: string, alt: string, width = 516, height = 919, caption?: string): Media => ({ ...shot(src, alt, height, width), ...(caption ? { caption } : {}) } as Media);
 const reelShots: Record<string, Media[]> = {
-  "russels-dimbula": [
-    reel9("/media/work/russels-dimbula-2.jpg", "Russel's Dimbula Tea ad: a couple bringing home Dimbula tea", 516, 919, "Reel · 34K views"),
-    reel9("/media/work/russels-dimbula-1.jpg", "Russel's Dimbula reel: tea leaves from the Dimbula region", 516, 919, "Reel · 55K views"),
-    reel9("/media/work/russels-dimbula-3.jpg", "Russel's Dimbula reel: the founder on camera", 516, 919, "Reel · 31K views"),
-    reel9("/media/work/russels-dimbula-5.jpg", "Russel's Dimbula reel with the Dimbula Premium Tea pack", 516, 919, "Reel · 15K views"),
-    reel9("/media/work/russels-dimbula-4.jpg", "Russel's Dimbula reel: a handover moment", 516, 919, "Reel · 24K views"),
-  ],
-  "russels-catering": [
-    reel9("/media/work/russels-catering-4.jpg", "Russel's catering ad: a party box with the chefs", 516, 919, "Reel · 58K views"),
-    reel9("/media/work/russels-catering-2.jpg", "Russel's reel: hospitality career training", 516, 919, "Reel · 327K views"),
-    reel9("/media/work/russels-catering-3.jpg", "Russel's reel: hospitality training in the classroom", 516, 919, "Reel · 204K views"),
-    reel9("/media/work/russels-catering-1.jpg", "Russel's reel: interview", 689, 689, "Reel · 643K views"),
-    reel9("/media/work/russels-catering-5.jpg", "Russel's reel: comedy sketch about ordering kiribath", 516, 919, "Reel · 45K views"),
-  ],
-  "russel-francis-perera": [
-    reel9("/media/work/russel-francis-perera-2.jpg", "Russel Francis Perera reel: tea tasting", 516, 919, "Reel · 88K views"),
-    reel9("/media/work/russel-francis-perera-3.jpg", "Russel Francis Perera reel: Experience the real taste of Sri Lanka", 516, 919, "Reel · 75K views"),
-    reel9("/media/work/russel-francis-perera-5.jpg", "Russel Francis Perera reel: how to spot a struggling business", 516, 919, "Reel · 54K views"),
-    reel9("/media/work/russel-francis-perera-4.jpg", "Russel Francis Perera reel: tea from the Dimbula region", 516, 919, "Reel · 55K views"),
-    reel9("/media/work/russel-francis-perera-1.jpg", "Russel Francis Perera reel: at the tea tasting room", 413, 551, "Reel · 151K views"),
-  ],
-  "ceylon-trust": [
-    reel9("/media/work/ceylon-trust-2.jpg", "Ceylon Trust: Show Money financial sponsorship for visas", 518, 643, "Reel"),
-    reel9("/media/work/ceylon-trust-1.jpg", "Ceylon Trust reel: passport animation", 516, 919, "Reel"),
-  ],
   "premasiri-gamage": [reel9("/media/work/premasiri-gamage-1.jpg", "Premasiri Gamage", 800, 1000)],
 };
 for (const p of projects) if (!p.gallery) p.gallery = facebookWork[p.slug] ?? webWork[p.slug];
