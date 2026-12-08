@@ -286,21 +286,19 @@ export const clientLogos: Record<string, { src: string; round?: boolean }> = {
 };
 
 /**
- * Work published on Facebook, shown with Facebook's embed player: reels and posts Gloma made,
- * keyed by project slug, e.g. "russels-catering": [reel("<reel id>"), fbPhoto("<photo fbid>", "caption")].
- *
- * Empty for now: the reels picked earlier were simply each page's most-viewed, and they were not all
- * made by Gloma. Add only links the team confirms it produced. While this is empty, /social, the
- * home "Facebook pages we manage" section and their links stay hidden. The old picks, for reference:
- *   "russels-catering": [reel("557835020205470", "643K"), reel("1646024876637999", "327K"), reel("933325445917459", "204K"), reel("1285544063672712", "58K"), reel("1318500832703082", "45K")],
- *   "russels-dimbula": [reel("1289459620024024", "55K"), reel("2889528861415197", "34K"), reel("1364782492238884", "31K"), reel("1696311861611605", "24K"), reel("1112926081688302", "15K")],
- *   "russel-francis-perera": [reel("2424195121415701", "151K"), reel("1648969332874740", "88K"), reel("1455956056335174", "75K"), reel("1465986561405060", "55K"), reel("1557526812609953", "54K")],
- *   Premasiri Gamage: his top reels (84K, 28K, 115, 100, 92 views) have embedding turned off on Facebook,
- *   so they show "Video unavailable". Once embedding is allowed, uncomment:
- *   "premasiri-gamage": [reel("3190944944435247", "84K"), reel("1546449896969564", "28K"), reel("1159591203217466", "115"), reel("942972694766427", "100"), reel("1032813399430087", "92")],
- *   "ceylon-trust": [reel("2047109979327028"), fbPhoto("1069623255643231", "Visa funds"), fbPhoto("1020539813884909", "Make your global dreams a reality"), reel("1915963176462533"), reel("1417923045941555")],
+ * Work published on Facebook, shown with Facebook's embed player. Top five reels
+ * by views for each page (Ceylon Trust: newest posts), read from the pages in Dec 2026.
+ * Swap these for downloaded files ({ type: "video", ... }) once the originals are supplied.
  */
-const facebookWork: Record<string, Media[]> = {};
+const facebookWork: Record<string, Media[]> = {
+  "russels-catering": [reel("557835020205470", "643K"), reel("1646024876637999", "327K"), reel("933325445917459", "204K"), reel("1285544063672712", "58K"), reel("1318500832703082", "45K")],
+  "russels-dimbula": [reel("1289459620024024", "55K"), reel("2889528861415197", "34K"), reel("1364782492238884", "31K"), reel("1696311861611605", "24K"), reel("1112926081688302", "15K")],
+  "russel-francis-perera": [reel("2424195121415701", "151K"), reel("1648969332874740", "88K"), reel("1455956056335174", "75K"), reel("1465986561405060", "55K"), reel("1557526812609953", "54K")],
+  // Premasiri Gamage: his top reels (84K, 28K, 115, 100, 92 views) have embedding turned off on Facebook,
+  // so they show "Video unavailable". Once embedding is allowed, uncomment:
+  // "premasiri-gamage": [reel("3190944944435247", "84K"), reel("1546449896969564", "28K"), reel("1159591203217466", "115"), reel("942972694766427", "100"), reel("1032813399430087", "92")],
+  "ceylon-trust": [reel("2047109979327028"), fbPhoto("1069623255643231", "Visa funds"), fbPhoto("1020539813884909", "Make your global dreams a reality"), reel("1915963176462533"), reel("1417923045941555")],
+};
 /** Screenshots of live platforms Gloma built (taken from the public sites, Dec 2026). */
 const shot = (src: string, alt: string, height = 679, width = 1520): Media => ({ type: "image", src, alt, width, height });
 const webWork: Record<string, Media[]> = {
@@ -379,9 +377,6 @@ export const managedPages = ["russels-catering", "russel-francis-perera", "russe
   .map((slug) => projects.find((p) => p.slug === slug && p.published))
   .filter((p): p is Project => !!p)
   .map((p) => ({ project: p, posts: facebookWork[p.slug] ?? [] }));
-
-/** True once at least one confirmed Facebook reel or post is listed; gates /social and its links. */
-export const hasSocial = managedPages.some((m) => m.posts.length > 0);
 
 /** The media to show for a project: its gallery if supplied, otherwise its case-study media. */
 export function projectGallery(p: Project): Media[] {

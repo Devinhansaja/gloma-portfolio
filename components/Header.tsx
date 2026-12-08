@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
 import { motionStore } from "@/lib/motion-store";
 import { nav, site, whatsappHref } from "@/lib/site";
-import { hasSocial, publishedProjects, services } from "@/lib/content";
+import { publishedProjects, services } from "@/lib/content";
 import { TLink } from "./PageTransition";
 import { Button } from "./ui/Button";
 import { ProjectArt } from "./ProjectArt";
@@ -90,7 +90,7 @@ export function Header() {
     { label: "Work", href: "/work" },
     { label: "Services", href: "/services" },
     ...services.map((s) => ({ label: s.title, href: `/services/${s.slug}`, sub: true })),
-    ...(hasSocial ? [{ label: "Social media", href: "/social" }] : []),
+    { label: "Social media", href: "/social" },
     { label: "Products", href: "/products" },
     { label: "About", href: "/about" },
     { label: "Insights", href: "/insights" },

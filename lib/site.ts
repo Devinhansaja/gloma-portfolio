@@ -1,5 +1,3 @@
-import { hasSocial } from "./content";
-
 /**
  * Global, editable company configuration.
  *
@@ -63,7 +61,7 @@ export const site = {
 export const nav = [
   { label: "Work", href: "/work" },
   { label: "Services", href: "/services" },
-  ...(hasSocial ? [{ label: "Social", href: "/social" }] : []),
+  { label: "Social", href: "/social" },
   { label: "Products", href: "/products" },
   { label: "About", href: "/about" },
   { label: "Insights", href: "/insights" },

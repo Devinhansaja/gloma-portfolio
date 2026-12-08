@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { services, publishedProjects, managedPages, hasSocial } from "@/lib/content";
+import { services, publishedProjects, managedPages } from "@/lib/content";
 import { MediaView } from "@/components/MediaView";
 import { PageHead } from "@/components/PageHead";
 import { MediaReveal } from "@/components/anim/MediaReveal";
@@ -54,7 +54,7 @@ export default async function ServicePage({ params }: Params) {
           ))}
         </Stagger>
       </section>
-      {hasSocial && (s.slug === "digital-marketing" || s.slug === "branding-creative") && (
+      {(s.slug === "digital-marketing" || s.slug === "branding-creative") && (
         <section className="wrap section" style={{ paddingTop: 0 }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "end", gap: "1.5rem", flexWrap: "wrap", marginBottom: "2rem" }}>
             <Reveal as="h2" className="t-h2">Facebook pages we manage</Reveal>
