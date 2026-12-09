@@ -125,13 +125,13 @@ const STYLES = `
   .spotlight-hero .spotlight-heading h1 { font-size: clamp(30px,5vw,54px); }
   .spotlight-hero .spotlight-layout p { font-size: 13px; max-width: 45ch; line-height: 1.45; }
   .spotlight-hero .spotlight-action { margin-top: 16px; }
-  .spotlight-hero .brd-cta { width: 100px; height: 100px; font-size: 12px; }
+  .spotlight-hero .brd-cta { width: 210px; height: 54px; font-size: 14px; }
 }
 
-/* The button: a gold square with softened corners. Hover lifts it a little,
+/* The button: a wide gold rectangle with softened corners. Hover lifts it a little,
    warms the gold and nudges the arrow up and to the right. */
 .brd-cta {
-  border-radius: 16px;
+  border-radius: 14px;
   background: linear-gradient(150deg, #d6ab68 0%, #b98a42 55%, #9c6f30 100%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 14px 34px -14px rgba(185, 138, 66, 0.65);
   transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 450ms ease, filter 450ms ease;
@@ -143,7 +143,7 @@ const STYLES = `
 }
 .brd-cta:focus-visible { outline: 2px solid rgba(185, 138, 66, 0.85); outline-offset: 5px; }
 .brd-cta .brd-arrow {
-  align-self: flex-end; display: grid; place-items: center;
+  flex: none; display: grid; place-items: center;
   width: 34px; height: 34px; border-radius: 10px;
   background: #15160f; color: #e6c587;
   transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -633,12 +633,9 @@ export function SpotlightRevealHero({ charredImage = CHARRED, bloomImage = BLOOM
                   onFocus={(e) => {
                     if (e.currentTarget.matches(":focus-visible")) release(BURST);
                   }}
-                  className="brd-cta relative z-10 flex size-[124px] flex-col items-start justify-between p-4 text-left font-[family-name:var(--font-sans)] text-[15px] leading-[1.1] font-semibold tracking-[-0.01em] text-[#15160f] no-underline md:size-[144px] md:p-5 md:text-[17px]"
+                  className="brd-cta relative z-10 flex h-[62px] w-[232px] flex-row items-center justify-between gap-4 pr-[14px] pl-6 text-left font-[family-name:var(--font-sans)] text-[16px] leading-none font-semibold tracking-[-0.01em] text-[#15160f] no-underline md:h-[70px] md:w-[262px] md:pl-7 md:text-[17px]"
                 >
-                  <span className="block">
-                    Start a<br />
-                    project
-                  </span>
+                  <span className="block">Start a project</span>
                   <span aria-hidden className="brd-arrow">
                     <ArrowUpRight size={18} strokeWidth={2.2} />
                   </span>
