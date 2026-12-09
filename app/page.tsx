@@ -1,4 +1,4 @@
-import CoreHero from "@/components/ui/core-hero";
+import SpotlightRevealHero from "@/components/ui/spotlight-reveal-hero";
 import { WhyGloma } from "@/components/home/WhyGloma";
 import { AboutSplit } from "@/components/home/AboutSplit";
 import { Websites } from "@/components/home/Websites";
@@ -11,7 +11,7 @@ import { AdResults } from "@/components/home/AdResults";
 export default function Home() {
   return (
     <>
-      <CoreHero />
+      <SpotlightRevealHero />
       <WhyGloma />
       <AboutSplit />
       <Clients />
