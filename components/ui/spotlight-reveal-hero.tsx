@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, type CSSProperties } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { motion, useAnimationFrame, useInView, useReducedMotion } from "motion/react";
 
 /* A hero with a lamp in it. The frame shows a charred, black branch, and
@@ -79,18 +80,17 @@ const BEAM =
 const HEADLINE_FADE =
   "radial-gradient(125% 150% at 80% 85%, #000 36%, rgba(0,0,0,0.78) 62%, rgba(0,0,0,0.5) 100%)";
 
-/* The flower heads, cut out of the flowering photo: ten blossoms (violet,
-   primrose, campion, two pale stars, forget-me-nots, stitchwort) and two
-   clover leaflets, in a 4 by 3 grid of equal cells. */
-const SPRITE = "/media/hero/flower-sprite.webp";
-const SPRITE_COLS = 4;
-const SPRITE_ROWS = 3;
-const BLOSSOM_CELLS = 10;
-const LEAF_CELLS = [10, 11];
-
-/* Fine, crisp grain: fractal noise pushed to hard black and white. */
-const GRAIN =
-  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='3' intercept='-1'/%3E%3CfeFuncG type='linear' slope='3' intercept='-1'/%3E%3CfeFuncB type='linear' slope='3' intercept='-1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23k)'/%3E%3C/svg%3E\")";
+/* What flies out of the button: the social platforms Gloma runs pages and
+   campaigns on, plus a heart. Small glyphs drawn in a 24-unit box, white on
+   each platform's own colour. */
+const SOCIAL: { name: string; bg: string; svg: string }[] = [
+  { name: "facebook", bg: "#1877F2", svg: '<path fill="#fff" d="M14 8h2.5V4.8H14c-2.6 0-4 1.7-4 4.1V11H7.8v3.2H10V21h3.3v-6.8h2.6l.4-3.2h-3V9.2c0-.8.3-1.2 1.1-1.2z"/>' },
+  { name: "instagram", bg: "linear-gradient(45deg,#f9a825 0%,#e1306c 50%,#5b51d8 100%)", svg: '<rect x="4.5" y="4.5" width="15" height="15" rx="4.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="#fff" stroke-width="2"/><circle cx="16.6" cy="7.4" r="1.2" fill="#fff"/>' },
+  { name: "youtube", bg: "#FF0000", svg: '<path fill="#fff" d="M9.8 8.2v7.6l6.5-3.8z"/>' },
+  { name: "tiktok", bg: "#111111", svg: '<path fill="#fff" d="M12.4 3.9h2.7c.2 1.8 1.4 3 3.2 3.2v2.8c-1.2 0-2.3-.4-3.2-1v6a4.7 4.7 0 1 1-4.7-4.7v2.9a1.8 1.8 0 1 0 2 1.8z"/>' },
+  { name: "linkedin", bg: "#0A66C2", svg: '<path fill="#fff" d="M6.2 9.5h2.9V18H6.2zM7.6 5a1.6 1.6 0 1 1 0 3.3 1.6 1.6 0 0 1 0-3.3zM11 9.5h2.8v1.2c.5-.8 1.5-1.4 2.9-1.4 2.6 0 3.2 1.7 3.2 4V18H17v-4.2c0-1 0-2.2-1.4-2.2s-1.6 1-1.6 2.1V18H11z"/>' },
+  { name: "heart", bg: "#B98A42", svg: '<path fill="#fff" d="M12 19.5s-7-4.2-7-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.1c0 5.2-7 9.4-7 9.4z"/>' },
+];
 
 // Few and good: a dozen in the first burst, then a sparse trickle.
 const MAX_FLOWERS = 24;
@@ -128,65 +128,37 @@ const STYLES = `
   .spotlight-hero .brd-cta { width: 100px; height: 100px; font-size: 12px; }
 }
 
-/* The button is a round stone: almost a circle, eight radii a few percent
-   apart, so the rim is not drawn with a compass. A cloudy surface of three
-   close pale tones with fine grain over it. On hover the outline breathes
-   slowly. The animation pauses instead of stopping, so leaving the button
-   never makes it snap back. The size stays. */
-.brd-cta { isolation: isolate; }
-.brd-cta .brd-stone {
-  position: absolute; inset: 0; z-index: -1; overflow: hidden;
-  border-radius: 54% 46% 51% 49% / 48% 54% 46% 52%;
-  background:
-    radial-gradient(70% 62% at 34% 27%, #f3dfb2 0%, rgba(243, 223, 178, 0) 72%),
-    radial-gradient(85% 80% at 72% 80%, #a97c39 0%, rgba(169, 124, 57, 0) 74%),
-    #c99b57;
-  transform: rotate(-8deg);
-  animation: brd-breathe 6.5s ease-in-out infinite alternate paused;
+/* The button: a gold square with softened corners. Hover lifts it a little,
+   warms the gold and nudges the arrow up and to the right. */
+.brd-cta {
+  border-radius: 16px;
+  background: linear-gradient(150deg, #d6ab68 0%, #b98a42 55%, #9c6f30 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 14px 34px -14px rgba(185, 138, 66, 0.65);
+  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 450ms ease, filter 450ms ease;
 }
-/* On hover the light spot warms and widens a little: a tone change, no glow. */
-.brd-cta .brd-stone::before {
-  content: ""; position: absolute; inset: 0;
-  background: radial-gradient(80% 72% at 40% 32%, #f8e7bf 0%, rgba(248, 231, 191, 0) 76%);
-  opacity: 0; transition: opacity 600ms ease;
+.brd-cta:hover, .brd-cta:focus-visible {
+  transform: translateY(-3px);
+  filter: brightness(1.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 20px 44px -14px rgba(185, 138, 66, 0.8);
 }
-.brd-cta .brd-grain {
-  position: absolute; inset: 0;
-  background-image: ${GRAIN};
-  mix-blend-mode: multiply; opacity: 0.13;
+.brd-cta:focus-visible { outline: 2px solid rgba(185, 138, 66, 0.85); outline-offset: 5px; }
+.brd-cta .brd-arrow {
+  align-self: flex-end; display: grid; place-items: center;
+  width: 34px; height: 34px; border-radius: 10px;
+  background: #15160f; color: #e6c587;
+  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.brd-cta:hover .brd-stone, .brd-cta:focus-visible .brd-stone { animation-play-state: running; }
-.brd-cta:hover .brd-stone::before, .brd-cta:focus-visible .brd-stone::before { opacity: 1; }
-.brd-cta:focus-visible { outline: none; }
-.brd-cta:focus-visible .brd-stone { outline: 2px solid rgba(185, 138, 66, 0.8); outline-offset: 5px; }
-@keyframes brd-breathe {
-  0% { border-radius: 54% 46% 51% 49% / 48% 54% 46% 52%; }
-  35% { border-radius: 49% 51% 46% 54% / 53% 47% 54% 46%; }
-  70% { border-radius: 52% 48% 55% 45% / 46% 52% 49% 51%; }
-  100% { border-radius: 47% 53% 50% 50% / 52% 46% 53% 48%; }
+.brd-cta:hover .brd-arrow, .brd-cta:focus-visible .brd-arrow { transform: translate(3px, -3px); }
+/* One social icon in flight: a round chip in the platform's colour. */
+.gl-chip {
+  position: absolute; left: 0; top: 0; display: grid; place-items: center;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 8px 18px rgba(0, 0, 0, 0.4);
 }
-/* One flower: a cell of the sprite. The grain sits on top in a second layer,
-   cut to the flower's own outline with the same sprite as a mask, so only
-   the petals get it and the dark around them stays clean. */
-.brd-petal {
-  position: absolute; left: 0; top: 0; display: block;
-  background-image: url(${SPRITE});
-  background-size: ${SPRITE_COLS * 100}% ${SPRITE_ROWS * 100}%;
-  background-position: var(--bp);
-  background-repeat: no-repeat;
-}
-.brd-petal::after {
-  content: ""; position: absolute; inset: 0;
-  background-image: ${GRAIN};
-  mix-blend-mode: overlay; opacity: 0.42;
-  -webkit-mask-image: url(${SPRITE}); mask-image: url(${SPRITE});
-  -webkit-mask-size: ${SPRITE_COLS * 100}% ${SPRITE_ROWS * 100}%; mask-size: ${SPRITE_COLS * 100}% ${SPRITE_ROWS * 100}%;
-  -webkit-mask-position: var(--bp); mask-position: var(--bp);
-  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
-}
+.gl-chip svg { width: 60%; height: 60%; display: block; }
 @media (prefers-reduced-motion: reduce) {
-  .brd-cta .brd-stone { animation: none; }
-  .brd-cta .brd-stone::before { transition: none; }
+  .brd-cta, .brd-cta .brd-arrow { transition: none; }
+  .brd-cta:hover, .brd-cta:focus-visible { transform: none; }
 }
 `;
 
@@ -340,14 +312,7 @@ export function SpotlightRevealHero({ charredImage = CHARRED, bloomImage = BLOOM
   const loop = useRef(0);
   const lastFrame = useRef(0);
   const trickle = useRef<number | undefined>(undefined);
-  const lastCell = useRef(-1);
-
-  // Fetch the sprite early, so the first hover does not throw empty squares.
-  useEffect(() => {
-    if (reduced) return;
-    const img = new Image();
-    img.src = SPRITE;
-  }, [reduced]);
+  const lastIcon = useRef(-1);
 
   const fly = (now: number) => {
     const dt = Math.min(0.05, (now - lastFrame.current) / 1000);
@@ -377,7 +342,7 @@ export function SpotlightRevealHero({ charredImage = CHARRED, bloomImage = BLOOM
       // A petal does not fall straight; it rocks from side to side once it slows down.
       const drift = Math.sin(age * f.sway + f.phase) * 9 * Math.min(1, age * 1.2);
       // Turning about its own axis: the flower narrows and widens again, never flips over.
-      const turn = 0.68 + 0.32 * Math.cos(age * f.flutter + f.phase);
+      const turn = 0.9 + 0.1 * Math.cos(age * f.flutter + f.phase);
       const open = 1 - Math.pow(1 - Math.min(1, age / 0.35), 3);
       const k = age / f.life;
       const fade = Math.min(1, age / 0.14) * (k < 0.6 ? 1 : 1 - (k - 0.6) / 0.4);
@@ -400,27 +365,21 @@ export function SpotlightRevealHero({ charredImage = CHARRED, bloomImage = BLOOM
     const now = performance.now();
     const n = Math.min(count, MAX_FLOWERS - flowers.current.length);
     for (let i = 0; i < n; i++) {
-      const leaf = Math.random() < 0.1;
-      let cell = leaf
-        ? LEAF_CELLS[Math.floor(Math.random() * LEAF_CELLS.length)]
-        : Math.floor(Math.random() * BLOSSOM_CELLS);
-      // Never the same flower twice in a row.
-      if (cell === lastCell.current) cell = leaf ? cell : (cell + 1) % BLOSSOM_CELLS;
-      lastCell.current = cell;
-      const col = cell % SPRITE_COLS;
-      const row = Math.floor(cell / SPRITE_COLS);
+      // Never the same icon twice in a row.
+      let pick = Math.floor(Math.random() * SOCIAL.length);
+      if (pick === lastIcon.current) pick = (pick + 1) % SOCIAL.length;
+      lastIcon.current = pick;
+      const icon = SOCIAL[pick];
       /* Depth: near ones are larger, faster and sharp; far ones small, a
          little slower, softer and fainter. That is what gives the cloud room. */
       const depth = Math.random();
-      const size = (18 + 18 * Math.pow(depth, 0.85)) * (leaf ? 0.75 : 1);
+      const size = 22 + 16 * Math.pow(depth, 0.85);
       const el = document.createElement("span");
-      el.className = "brd-petal";
+      el.className = "gl-chip";
       el.style.width = el.style.height = `${size.toFixed(1)}px`;
       el.style.marginLeft = el.style.marginTop = `${(-size / 2).toFixed(1)}px`;
-      el.style.setProperty(
-        "--bp",
-        `${((col / (SPRITE_COLS - 1)) * 100).toFixed(2)}% ${((row / (SPRITE_ROWS - 1)) * 100).toFixed(2)}%`,
-      );
+      el.style.background = icon.bg;
+      el.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${icon.svg}</svg>`;
       el.style.zIndex = String(Math.round(depth * 10));
       if (depth < 0.3) el.style.filter = `blur(${(((0.3 - depth) / 0.3) * 0.9).toFixed(2)}px)`;
       /* They start under the stone, around its upper half, and come out over
@@ -431,7 +390,7 @@ export function SpotlightRevealHero({ charredImage = CHARRED, bloomImage = BLOOM
       const y = h / 2 + Math.sin(theta) * h * 0.26;
       const angle = theta + (Math.random() - 0.5) * 0.6;
       const speed = (235 + Math.random() * 105) * (0.8 + 0.3 * depth);
-      const rot = Math.random() * 360;
+      const rot = (Math.random() - 0.5) * 30;
       el.style.opacity = "0";
       el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg) scale(0.55)`;
       layer.appendChild(el);
@@ -442,7 +401,7 @@ export function SpotlightRevealHero({ charredImage = CHARRED, bloomImage = BLOOM
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed,
         rot,
-        spin: (Math.random() - 0.5) * (leaf ? 260 : 170),
+        spin: (Math.random() - 0.5) * 50,
         born: now + (count > TRICKLE ? i * 26 : i * 120),
         life: 2.5 + Math.random() * 0.8,
         sway: 2.2 + Math.random() * 2,
@@ -656,7 +615,7 @@ export function SpotlightRevealHero({ charredImage = CHARRED, bloomImage = BLOOM
               attention online turns into real business results.
             </motion.p>
 
-            <motion.div {...entrance(0.62, { y: 34 })} className="spotlight-action mt-9">
+            <motion.div {...entrance(0.62, { y: 34 })} className="spotlight-action relative z-0 mt-9">
               {/* The flowers fly in a layer under the button, so they seem to come out of
                   it rather than appear on top of the label. */}
               <span className="relative inline-flex">
@@ -674,12 +633,15 @@ export function SpotlightRevealHero({ charredImage = CHARRED, bloomImage = BLOOM
                   onFocus={(e) => {
                     if (e.currentTarget.matches(":focus-visible")) release(BURST);
                   }}
-                  className="brd-cta relative z-10 flex size-[124px] flex-col items-center justify-center text-center font-[family-name:var(--font-sans)] text-[14px] leading-[1.15] font-medium tracking-[-0.01em] text-[#15160f] no-underline md:size-[144px] md:text-[15px]"
+                  className="brd-cta relative z-10 flex size-[124px] flex-col items-start justify-between p-4 text-left font-[family-name:var(--font-sans)] text-[15px] leading-[1.1] font-semibold tracking-[-0.01em] text-[#15160f] no-underline md:size-[144px] md:p-5 md:text-[17px]"
                 >
-                  <span aria-hidden className="brd-stone">
-                    <span className="brd-grain" />
+                  <span className="block">
+                    Start a<br />
+                    project
                   </span>
-                  <span className="block">Start a</span> <span className="block">project</span>
+                  <span aria-hidden className="brd-arrow">
+                    <ArrowUpRight size={18} strokeWidth={2.2} />
+                  </span>
                 </a>
               </span>
             </motion.div>

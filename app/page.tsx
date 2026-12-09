@@ -1,5 +1,4 @@
 import SpotlightRevealHero from "@/components/ui/spotlight-reveal-hero";
-import { WhyGloma } from "@/components/home/WhyGloma";
 import { AboutSplit } from "@/components/home/AboutSplit";
 import { Websites } from "@/components/home/Websites";
 import { SocialPages } from "@/components/home/SocialPages";
@@ -12,7 +11,6 @@ export default function Home() {
   return (
     <>
       <SpotlightRevealHero />
-      <WhyGloma />
       <AboutSplit />
       <Clients />
       <AdResults />
