@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Instrument_Serif } from "next/font/google";
 import "./tailwind.css";
 import "./globals.css";
+import "./crimson.css";
 import { site } from "@/lib/site";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { PageTransitionProvider } from "@/components/PageTransition";

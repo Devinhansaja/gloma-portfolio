@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 type Mode = "light" | "dark";
 const KEY = "gloma-mode";
 
-/** Script run in <head> before paint: applies the saved mode, or the system preference. */
-export const themeInitScript = `(function(){try{var m=localStorage.getItem("${KEY}");if(m!=="light"&&m!=="dark")m=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.mode=m;}catch(e){}})();`;
+/** Script run in <head> before paint: applies the saved mode; the site is dark unless the visitor picks light. */
+export const themeInitScript = `(function(){try{var m=localStorage.getItem("${KEY}");if(m!=="light"&&m!=="dark")m="dark";document.documentElement.dataset.mode=m;}catch(e){}})();`;
 
 /** Sun / moon button that switches between light and dark mode and remembers the choice. */
 export function ThemeToggle() {
@@ -13,16 +13,6 @@ export function ThemeToggle() {
 
   useEffect(() => {
     setMode(document.documentElement.dataset.mode === "dark" ? "dark" : "light");
-    // follow the system setting until the visitor picks a mode themselves
-    const mq = matchMedia("(prefers-color-scheme: dark)");
-    const onChange = (e: MediaQueryListEvent) => {
-      if (localStorage.getItem(KEY)) return;
-      const m: Mode = e.matches ? "dark" : "light";
-      document.documentElement.dataset.mode = m;
-      setMode(m);
-    };
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
   }, []);
 
   const toggle = () => {
