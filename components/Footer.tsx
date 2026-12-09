@@ -1,5 +1,6 @@
 "use client";
 import { useRef } from "react";
+import { usePathname } from "next/navigation";
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
 import { useIsoLayoutEffect } from "@/lib/useIsoLayoutEffect";
 import { nav, site, whatsappHref } from "@/lib/site";
@@ -20,11 +21,13 @@ export function Footer() {
     return () => ctx.revert();
   }, []);
 
+  // the home page ends on its own closing card, so the footer skips its call to action there
+  const home = usePathname() === "/";
   const year = new Date().getFullYear();
   const c = site.contact;
   return (
-    <footer ref={root} className="mfooter" data-header-tone="light">
-      <div className="mfooter-cta">
+    <footer ref={root} className={home ? "mfooter mfooter--home" : "mfooter"} data-header-tone="light">
+      {!home && <div className="mfooter-cta">
         <div className="wrap mfooter-cta-inner">
           <Reveal as="h2" className="serif-xl balance">Let&apos;s build something <em>extraordinary.</em></Reveal>
           <p className="mfooter-lead">Tell us where you want your business to go. We&apos;ll come back with a clear next step.</p>
@@ -34,7 +37,7 @@ export function Footer() {
             {!whatsappHref && c.phone && <a className="mfooter-alt" href={`tel:${c.phone.replace(/\s/g, "")}`}>or call {c.phone}</a>}
           </div>
         </div>
-      </div>
+      </div>}
 
       <div className="mfooter-mark" aria-hidden="true">
         <div className="fglow" />

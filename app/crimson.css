@@ -190,3 +190,48 @@ html[data-mode="dark"] :is(.serif-xxl, .serif-xl, .serif-lg, .page-head h1, .cs-
 html[data-mode="dark"] :is(.serif-xxl, .serif-xl, .serif-lg, .page-head h1) em { color: #dbb26c; }
 html[data-mode="dark"] :is(.svc-card, .pcard, .jcard, .prod) { border: 1px solid rgba(255,255,255,.08); }
 html[data-mode="dark"] .svc-card h3 { text-shadow: 0 0 12px rgba(255,236,205,.35); }
+
+/* ---------- part 3: shared crimson layout for inner pages ---------- */
+/* page hero card (components/PageHead.tsx) */
+.ph { padding: calc(var(--header-h) + 12px) clamp(12px, 2.2vw, 32px) 0; }
+.ph-card {
+  position: relative; min-height: min(78vh, 760px); border-radius: 16px; overflow: hidden; isolation: isolate;
+  display: grid; place-items: center; padding: clamp(5rem, 10vh, 7rem) clamp(1.25rem, 4vw, 4rem) clamp(5rem, 10vh, 7rem);
+  background: #0b0906 url(/media/hero/branch-charred.webp) center / cover no-repeat; color: #f4e9d6;
+}
+.ph-card::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(70% 60% at 50% 45%, rgba(80,52,14,.35), rgba(0,0,0,.78)), linear-gradient(rgba(0,0,0,.25), rgba(0,0,0,.7)); }
+.ph-glow { position: absolute; z-index: -1; left: 30%; top: -18%; width: 40%; height: 60%; background: radial-gradient(closest-side, rgba(219,178,108,.32), transparent); animation: ph-breathe 7s ease-in-out infinite alternate; }
+.ph-copy { max-width: 62rem; text-align: center; display: grid; justify-items: center; gap: 1.2rem; }
+.ph-eyebrow { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 500; color: #dbb26c; }
+.ph h1 { font-family: var(--font-serif); font-weight: 400; font-style: normal; font-size: clamp(2.6rem, 5.6vw, 5.6rem); line-height: 1.02; letter-spacing: -.03em; color: #fff1dc; text-shadow: 0 0 14px rgba(255,220,160,.55); max-width: 18ch; }
+.ph-lead { max-width: 42rem; font-size: clamp(1rem, 1.3vw, 1.2rem); line-height: 1.55; color: rgba(244,233,214,.82); }
+.ph-in { display: inline-block; white-space: pre-wrap; animation: ph-word 1.1s cubic-bezier(.22,1,.36,1) both; }
+.ph-lead.ph-in, .ph-eyebrow.ph-in { display: block; }
+.ph-foot { position: absolute; left: clamp(16px, 2vw, 28px); right: clamp(16px, 2vw, 28px); bottom: 20px; display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: rgba(244,225,190,.6); }
+.ph-explore { display: grid; overflow: hidden; height: 1.2em; }
+.ph-explore > span { grid-area: 1/1; animation: ph-explore 3.2s cubic-bezier(.22,1,.36,1) infinite; }
+.ph-explore > span + span { animation-name: ph-explore2; }
+.ph-copy .btn, .ph-copy .chip { margin-top: .4rem; }
+@keyframes ph-word { from { opacity: 0; filter: blur(10px); transform: translateY(12px); } to { opacity: 1; filter: none; transform: none; } }
+@keyframes ph-breathe { from { opacity: .55; } to { opacity: 1; } }
+@keyframes ph-explore { 0%, 40% { transform: none; } 55%, 100% { transform: translateY(-110%); } }
+@keyframes ph-explore2 { 0%, 40% { transform: translateY(110%); } 55%, 100% { transform: none; } }
+@media (max-width: 700px) { .ph-card { min-height: 70svh; } .ph-foot span:first-child, .ph-foot span:last-child { display: none; } .ph-foot { justify-content: center; } }
+
+/* services index rows */
+.cr-row-short { margin-top: .9rem; max-width: 26rem; font-size: 15px; line-height: 1.55; color: rgba(234,231,224,.7); }
+.cr-root.cr-services { padding-top: clamp(4rem, 8vw, 7rem); }
+
+/* footer as the closing card */
+.mfooter { margin: clamp(3rem, 6vw, 5rem) clamp(12px, 2.2vw, 32px) clamp(12px, 2.2vw, 32px); border-radius: 16px; background: #0b0906 url(/media/hero/branch-bloom.webp) center 30% / cover no-repeat; }
+.mfooter::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(60% 50% at 50% 40%, rgba(70,45,10,.35), transparent), linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.88) 60%); }
+.mfooter--home { margin-top: 0; background: #070707; }
+.mfooter-cta .serif-xl { color: #fff1dc; text-shadow: 0 0 16px rgba(255,220,160,.55); font-style: normal; }
+.mfooter-cta .serif-xl em { color: #dbb26c; font-style: italic; }
+
+/* inner-page sections: centred glowing heads, dark bordered cards */
+html[data-mode="dark"] main :is(.t-h2, .serif-lg, .serif-xl) { text-shadow: 0 0 12px rgba(255,236,205,.35); }
+html[data-mode="dark"] main :is(.pcard, .prod, .jcard, .svc-card, .values > *, .step) { background: #121212; border-radius: 12px; transition: border-color .4s, transform .5s cubic-bezier(.22,1,.36,1); }
+@media (hover: hover) { html[data-mode="dark"] main :is(.pcard, .prod, .jcard, .svc-card):hover { border-color: rgba(185,138,66,.5); } }
+/* long button labels wrap instead of widening small screens */
+@media (max-width: 480px) { .btn { max-width: 100%; white-space: normal; height: auto; min-height: 3rem; padding-block: .6rem; text-align: left; } }

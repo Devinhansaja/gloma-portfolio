@@ -12,8 +12,8 @@
  */
 import * as React from "react";
 import { site, whatsappHref } from "@/lib/site";
-import { clientLogos, managedPages, projects, services, websites } from "@/lib/content";
-import { ServiceAnim } from "@/components/ui/ServiceAnim";
+import { clientLogos, managedPages, projects, websites } from "@/lib/content";
+import { ServiceRows } from "@/components/ServiceRows";
 import { TLink } from "@/components/PageTransition";
 
 // #region motion (pure helpers)
@@ -298,18 +298,7 @@ export function CrimsonHome({ children }: { children?: React.ReactNode }) {
           <h2 id="cr-stitle" className="cr-h2 cr-h2-lg"><em>With</em> our services</h2>
           <p>One team for every stage of growth</p>
         </header>
-        <div className="cr-rows">
-          {services.map((s) => (
-            <TLink key={s.slug} href={`/services/${s.slug}`} label={s.title} className="cr-row">
-              <div className="cr-row-title">
-                <span>({s.no})</span>
-                <h3>{s.title}</h3>
-              </div>
-              <ul>{s.items.map((t) => <li key={t}>{t}</li>)}</ul>
-              <div className="cr-row-img"><ServiceAnim slug={s.slug} /></div>
-            </TLink>
-          ))}
-        </div>
+        <ServiceRows />
         <TLink href="/contact" className="cr-btn cr-vision"><Roll>Start your project with us</Roll></TLink>
       </section>
 
