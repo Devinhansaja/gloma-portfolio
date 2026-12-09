@@ -235,3 +235,12 @@ html[data-mode="dark"] main :is(.pcard, .prod, .jcard, .svc-card, .values > *, .
 @media (hover: hover) { html[data-mode="dark"] main :is(.pcard, .prod, .jcard, .svc-card):hover { border-color: rgba(185,138,66,.5); } }
 /* long button labels wrap instead of widening small screens */
 @media (max-width: 480px) { .btn { max-width: 100%; white-space: normal; height: auto; min-height: 3rem; padding-block: .6rem; text-align: left; } }
+
+/* featured work: the centre card opens the live website */
+a.cr-work-img { position: relative; display: block; }
+.cr-visit { position: absolute; right: 14px; bottom: 14px; padding: 8px 14px; border-radius: 999px; background: linear-gradient(180deg,#dbb26c,#b98a42); color: #141009; font-size: 13px; font-weight: 600; box-shadow: 0 6px 20px rgba(0,0,0,.4); transition: transform .4s cubic-bezier(.22,1,.36,1); }
+.cr-tags .cr-tag-link { font-size: 12px; padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(185,138,66,.7); color: #dbb26c; transition: background .3s, color .3s; }
+@media (hover: hover) {
+  a.cr-work-img:hover .cr-visit { transform: translateY(-3px); }
+  .cr-tags .cr-tag-link:hover { background: #b98a42; color: #141009; }
+}

@@ -323,15 +323,27 @@ export function CrimsonHome({ children }: { children?: React.ReactNode }) {
                     aria-hidden={!center || undefined}
                     onClick={() => !center && setWork((((work + d) % nW) + nW) % nW)}
                   >
-                    <div className="cr-work-img">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={w.image} alt={`${w.name} home page`} loading="lazy" width={1520} height={735} />
-                    </div>
+                    {center ? (
+                      <a className="cr-work-img" href={w.url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${w.name} website in a new tab`} data-cursor="Visit">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={w.image} alt={`${w.name} home page`} loading="lazy" width={1520} height={735} />
+                        <span className="cr-visit" aria-hidden="true">Visit site ↗</span>
+                      </a>
+                    ) : (
+                      <div className="cr-work-img">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={w.image} alt={`${w.name} home page`} loading="lazy" width={1520} height={735} />
+                      </div>
+                    )}
                     <h3>
-                      {center ? <TLink href={`/websites/${w.slug}`}>{w.name}</TLink> : w.name}
+                      {center ? <a href={w.url} target="_blank" rel="noopener noreferrer">{w.name}</a> : w.name}
                       <span> · {w.description}</span>
                     </h3>
-                    <div className="cr-tags"><span>{w.category}</span><span>Website</span></div>
+                    <div className="cr-tags">
+                      <span>{w.category}</span>
+                      {center && <a className="cr-tag-link" href={w.url} target="_blank" rel="noopener noreferrer" tabIndex={-1}>{w.url.replace(/^https?:\/\//, "").replace(/\/$/, "")} ↗</a>}
+                      {center && <TLink className="cr-tag-link" href={`/websites/${w.slug}`}>Project details</TLink>}
+                    </div>
                   </article>
                 );
               })}
