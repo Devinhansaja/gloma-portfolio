@@ -25,7 +25,6 @@ import {
   Wallet
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { GlomaRobot } from '@/components/ui/gloma-robot'
 import { TLink } from '@/components/PageTransition'
 import { adResults, websites } from '@/lib/content'
 
@@ -1342,9 +1341,7 @@ export default function CoreHero() {
           <HeroFloor />
           <div className='n3-frame mx-auto grid max-w-360 items-center gap-6 pt-6 pb-12 lg:min-h-[inherit] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12 lg:py-10 xl:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] xl:gap-20'>
             <HeroCopy />
-            <div className='n3-enter pt-10 lg:pt-0'>
-              <GlomaRobot />
-            </div>
+            <CoreVisual />
           </div>
         </section>
       </div>
