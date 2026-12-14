@@ -7,6 +7,7 @@ import { nav, site, whatsappHref } from "@/lib/site";
 import { TLink } from "./PageTransition";
 import { DotButton } from "./ui/DotButton";
 import { Reveal } from "./anim/Reveal";
+import { ChristmasCredit } from "./Christmas";
 
 export function Footer() {
   const root = useRef<HTMLElement>(null);
@@ -66,6 +67,7 @@ export function Footer() {
           <span>© {year} {site.legalName}. All rights reserved.</span>
           <TLink href="/privacy" className="ulink">Privacy policy</TLink>
         </p>
+        <ChristmasCredit />
       </div>
     </footer>
   );

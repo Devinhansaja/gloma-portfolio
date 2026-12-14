@@ -13,6 +13,7 @@ import { Cursor } from "@/components/Cursor";
 import { Lightbox } from "@/components/Lightbox";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { themeInitScript } from "@/components/ThemeToggle";
+import { ChristmasEffects } from "@/components/Christmas";
 
 const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 const display = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-display", display: "swap" });
@@ -61,6 +62,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Footer />
             <Cursor />
             <Lightbox />
+            <ChristmasEffects />
           </PageTransitionProvider>
         </SmoothScroll>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(org) }} />
