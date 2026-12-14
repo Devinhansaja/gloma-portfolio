@@ -266,13 +266,14 @@ html[data-mode="dark"] main .work-list .pcard--row { background: none; border-ra
 
 /* ---------- Christmas season (components/Christmas.tsx): on 1–31 December only ---------- */
 .xmas-snow { position: fixed; inset: 0; z-index: 80; width: 100%; height: 100%; pointer-events: none; }
-.xmas-sky { position: fixed; inset: 0; z-index: 81; overflow: hidden; pointer-events: none; }
+.xmas-sky { position: absolute; inset: 0; overflow: hidden; pointer-events: none; border-radius: inherit; }
+.xmas-sky.is-under { z-index: -1; }
 .xmas-sleigh { --size: clamp(130px, 15vw, 220px); position: absolute; left: 0; width: var(--size); animation: xmas-fly 12s linear both; }
 .xmas-sleigh.is-flip { animation-name: xmas-fly-back; }
 .xmas-sleigh.is-flip .xmas-wave img { transform: scaleX(-1); }
 .xmas-sleigh.is-flip i { right: auto; left: calc(97% + var(--i) * 10px); }
-@keyframes xmas-fly { from { transform: translateX(calc(var(--size) * -1.8)); } to { transform: translateX(calc(100vw + var(--size) * .9)); } }
-@keyframes xmas-fly-back { from { transform: translateX(calc(100vw + var(--size) * .9)); } to { transform: translateX(calc(var(--size) * -1.8)); } }
+@keyframes xmas-fly { from { transform: translateX(calc(var(--size) * -1.8)); } to { transform: translateX(calc(var(--w, 100vw) + var(--size) * .9)); } }
+@keyframes xmas-fly-back { from { transform: translateX(calc(var(--w, 100vw) + var(--size) * .9)); } to { transform: translateX(calc(var(--size) * -1.8)); } }
 .xmas-wave { position: relative; animation: xmas-wave 5.5s ease-in-out infinite; }
 .xmas-wave img { position: relative; display: block; width: 100%; height: auto; filter: drop-shadow(0 10px 14px rgba(0,0,0,.45)) drop-shadow(0 0 18px rgba(185,138,66,.25)); }
 @keyframes xmas-wave { 0%, 100% { transform: translateY(24px) rotate(-5deg); } 50% { transform: translateY(-20px) rotate(4deg); } }
